@@ -1,0 +1,9 @@
+{
+  "name": "pixel-clash-arena",
+  "version": "2.0.0",
+  "private": true,
+  "description": "2.5D pixel platform fighter prototype",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2", "socket.io": "^4.8.1"},
+  "engines": {"node": ">=18"}
+}
