@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101522"><title>PIXEL CLASH ARENA</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="topbar"><div class="logo-mark">PC</div><div><div class="logo">PIXEL CLASH <span>ARENA</span></div><div class="tagline">FIGHT · ADAPT · WIN</div></div><div class="top-status"><i></i> ONLINE READY</div></header>
+<main>
+<section id="home" class="screen home-screen">
+  <div class="hero-copy"><div class="eyebrow">2.5D PIXEL FIGHTER</div><h1>ENTER THE<br><em>ARENA.</em></h1><p>Pilih fighter-mu. Kuasai arena. Jadilah yang terakhir bertahan.</p></div>
+  <div class="setup-grid">
+    <div class="setup-card player-card"><div class="card-head"><span>01 / PLAYER</span><b>YOUR FIGHTER</b></div><label class="field-label" for="playerName">NAMA PEMAIN</label><input id="playerName" maxlength="16" value="Player 1" autocomplete="off">
+      <div class="card-head roster-head"><span>02 / ROSTER</span><b>SELECT HERO</b></div><div id="roster" class="roster"></div><div id="heroDetail" class="hero-detail"></div>
+    </div>
+    <div class="setup-card mode-card"><div class="card-head"><span>03 / GAME MODE</span><b>CHOOSE BATTLE</b></div>
+      <div class="mode-list"><button class="mode active" data-mode="bot"><span class="mode-icon">◈</span><span><b>VS BOT</b><small>Solo battle</small></span><i>→</i></button><button class="mode" data-mode="1v1"><span class="mode-icon">⚔</span><span><b>ONLINE 1 VS 1</b><small>Fight a friend</small></span><i>→</i></button><button class="mode" data-mode="2v2"><span class="mode-icon">✣</span><span><b>ONLINE 2 VS 2</b><small>Team battle · 4 players</small></span><i>→</i></button><button class="mode" data-mode="training"><span class="mode-icon">⌖</span><span><b>TRAINING</b><small>Practice your moves</small></span><i>→</i></button></div>
+      <div class="card-head arena-head"><span>04 / LOCATION</span><b>SELECT ARENA</b></div><div class="arenas"><button class="arena-choice active" data-arena="rooftop"><span class="arena-thumb roof"></span><b>ROOFTOP</b></button><button class="arena-choice" data-arena="grove"><span class="arena-thumb grove"></span><b>MOON GROVE</b></button><button class="arena-choice" data-arena="temple"><span class="arena-thumb temple"></span><b>SKY TEMPLE</b></button></div>
+      <div id="onlineActions" class="online-actions hidden"><button id="createRoom" class="action secondary">CREATE ROOM</button><div class="join-line"><input id="roomCode" maxlength="6" placeholder="ROOM CODE"><button id="joinRoom" class="action secondary">JOIN</button></div><p>Bagikan kode room kepada teman. Bisa bermain dari jaringan berbeda setelah game dipasang di hosting.</p></div>
+      <button id="play" class="action primary">START BATTLE <span>↗</span></button><p id="homeNotice" class="notice"></p>
+    </div>
+  </div>
+  <div class="bottom-note"><span>NO ACCOUNT REQUIRED</span><span>BUILT FOR THE NEXT FIGHT</span><span>V 2.0 PROTOTYPE</span></div>
+</section>
+<section id="lobby" class="screen panel-screen hidden"><div class="eyebrow">MULTIPLAYER LOBBY</div><h2>ROOM <em id="lobbyCode">------</em></h2><p id="lobbyMode" class="muted"></p><div id="playerList" class="player-list"></div><p id="lobbyNotice" class="notice">Bagikan kode room kepada temanmu.</p><div class="lobby-actions"><button id="cancelLobby" class="action secondary">LEAVE ROOM</button><button id="startOnline" class="action primary">START MATCH ↗</button></div></section>
+<section id="game" class="screen game-screen hidden"><div class="game-top"><div><div class="eyebrow" id="gameMode">BATTLE ARENA</div><div class="game-sub" id="gameStatus">MATCH IN PROGRESS</div></div><div class="round-chip">ROUND <b>01</b></div><button id="exitGame" class="action secondary exit">EXIT</button></div>
+  <div class="hud"><div class="fighter-hud"><div class="hud-name"><span id="leftHero">CHUM</span><b id="leftLabel">PLAYER 1</b></div><div class="hp-track"><i id="leftHp"></i></div><small>PLAYER ONE</small></div><div class="versus">VS</div><div class="fighter-hud right"><div class="hud-name"><b id="rightLabel">BOT</b><span id="rightHero">REJA</span></div><div class="hp-track"><i id="rightHp"></i></div><small>OPPONENT</small></div></div>
+  <div class="arena-wrap"><canvas id="arena" width="960" height="480"></canvas><div class="touch-controls"><div class="touch-cluster"><button class="control" data-control="left">◀</button><button class="control" data-control="right">▶</button></div><div class="touch-cluster"><button class="control jump" data-control="jump">JUMP</button><button class="control attack" data-control="attack">HIT</button></div></div><div id="winOverlay" class="win-overlay hidden"><div class="win-card"><div class="win-kicker">MATCH COMPLETE</div><div class="win-title" id="winTitle">VICTORY</div><div class="win-line" id="winLine">PLAYER 1 WINS</div><button id="rematch" class="action primary">PLAY AGAIN ↗</button><button id="backHome" class="action secondary">MAIN MENU</button></div></div></div>
+  <div class="game-footer"><span id="gameMessage">FIGHT!</span><span class="desktop-help">MOVE A/D OR ←/→ · JUMP W/↑ · ATTACK J</span><span class="mobile-help">USE THE ON-SCREEN BUTTONS</span></div><div class="rotate-hint"><b>↻ ROTATE YOUR DEVICE</b><span>Putar HP ke posisi landscape untuk bermain.</span></div>
+</section>
+</main>
+<footer><span>PIXEL CLASH ARENA</span><span>2.5D PIXEL FIGHTER · PROTOTYPE</span></footer>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
